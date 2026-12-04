@@ -1,0 +1,4 @@
+﻿tipo,escenario,orden,n,repeticiones,tiempo_ms_mediana,ticks_mediana,stopwatch_frecuencia,comparaciones,comparaciones_teoricas,volteos,max_volteos_2n_3,intercambios,ns_por_n2,valido,array_sort_ms
+Int32,Random,Ascending,100000,1,11810.1741,11810174133,1000000000,4999950000,4999950000,199971,199997,3768251292,1.181,si,14.1241
+Int32,Sorted,Ascending,100000,1,13728.0461,13728046150,1000000000,4999950000,4999950000,0,199997,0,1.3728,si,1.2678
+Int32,Reversed,Ascending,100000,1,13199.6342,13199634208,1000000000,4999950000,4999950000,1,199997,50000,1.32,si,1.8158

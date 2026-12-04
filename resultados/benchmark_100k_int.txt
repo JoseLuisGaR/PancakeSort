@@ -1,0 +1,28 @@
+╔══════════════════════════════════════════════════════════════╗
+║        PANCAKE SORT · Benchmark en C# (.NET 10)              ║
+╚══════════════════════════════════════════════════════════════╝
+Runtime: 10.0.15 · Unix 6.18.44.1045 · 2 núcleos
+Stopwatch: alta resolución = True, frecuencia = 1,000,000,000 ticks/s
+Tamaños: 100,000 · Semilla: 2026
+Tiempo = mediana de las repeticiones. ns/n² ≈ constante ⇒ comportamiento cuadrático.
+Calentando el JIT… listo.
+
+== Tipo: int · Orden ascendente ==
+Escenario             n    Tiempo ms          Ticks    Comparaciones         n(n−1)/2   Volteos     2n−3     Intercambios     ns/n²  OK   Array.Sort
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Aleatorio       100,000   11,810.174 11,810,174,133    4,999,950,000    4,999,950,000   199,971  199,997    3,768,251,292     1.181   ✓       14.124
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Ordenado        100,000   13,728.046 13,728,046,150    4,999,950,000    4,999,950,000         0  199,997                0     1.373   ✓        1.268
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Invertido       100,000   13,199.634 13,199,634,208    4,999,950,000    4,999,950,000         1  199,997           50,000     1.320   ✓        1.816
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+== Teoría vs. práctica: crecimiento del tiempo entre tamaños ==
+Tipo     Escenario      Orden n₁ → n₂                 × n  × esperado n²  × tiempo real  × comparaciones
+
+Lectura: si al multiplicar n por 10 el tiempo se multiplica por ≈ 100, el comportamiento es cuadrático, Θ(n²).
+Las comparaciones siempre valen n(n−1)/2 (no dependen del escenario); los volteos e intercambios sí.
+
+Resultados guardados en: /home/claude/PancakeSort/resultados/benchmark_100k_int.csv
+Duración total: 00:38
+Todas las salidas coinciden con la referencia (Array.Sort usado solo para validar).
